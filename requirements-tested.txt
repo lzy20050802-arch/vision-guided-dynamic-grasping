@@ -1,0 +1,10 @@
+# Windows x86_64, CPython 3.13.14. Direct dependencies of the tested workflow.
+mujoco==3.17.0
+numpy==2.5.5
+opencv-python-headless==4.14.0.94
+matplotlib==3.11.2
+pillow==13.0.0
+imageio-ffmpeg==0.8.2
+pytest==9.2.0
+ruff==0.17.8
+build==1.6.1

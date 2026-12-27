@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+*.egg/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+runs/
+*.tmp
+.vscode/
+.DS_Store
+MUJOCO_LOG.TXT

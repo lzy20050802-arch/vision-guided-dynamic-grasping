@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.npz binary
+*.mp4 binary
+*.stl binary
+*.obj binary
+src/beltpick/assets/panda/** -text
+demo/vendor/** -text
+demo/data/*.js binary

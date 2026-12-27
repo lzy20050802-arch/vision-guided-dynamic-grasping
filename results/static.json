@@ -1,0 +1,120 @@
+{
+  "runtime": {
+    "python": "3.13.14",
+    "mujoco": "3.17.0",
+    "opencv": "4.14.0",
+    "numpy": "2.5.5"
+  },
+  "cases": [
+    {
+      "run": "run000",
+      "condition": "rest",
+      "seed": 2000,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run001",
+      "condition": "rest",
+      "seed": 2001,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run002",
+      "condition": "rest",
+      "seed": 2002,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run003",
+      "condition": "rest",
+      "seed": 2003,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run004",
+      "condition": "rest",
+      "seed": 2004,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run005",
+      "condition": "rest",
+      "seed": 2005,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run006",
+      "condition": "rest",
+      "seed": 2006,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run007",
+      "condition": "rest",
+      "seed": 2007,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run008",
+      "condition": "rest",
+      "seed": 2008,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run009",
+      "condition": "rest",
+      "seed": 2009,
+      "speed": 0.0,
+      "delay_ms": 0,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": null
+    }
+  ]
+}

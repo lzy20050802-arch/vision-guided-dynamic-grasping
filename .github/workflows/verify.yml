@@ -1,0 +1,37 @@
+name: Simulation and evidence
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MUJOCO_GL: glfw
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install graphics runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgl1-mesa-dri libglfw3 xvfb xauth
+      - name: Install package
+        run: python -m pip install -e ".[dev]"
+      - name: Check code and stored trials
+        run: |
+          python -m ruff check src scripts tests
+          python -m ruff format --check src scripts tests
+          python -m beltpick.evidence results
+      - name: Exercise real RGB rendering and contact
+        run: |
+          xvfb-run -a python -m pytest -q
+          xvfb-run -a python -m beltpick.cli --out runs/demo
+      - name: Build a wheel and standalone replay
+        run: |
+          python -m build --wheel
+          python scripts/bundle.py
+          python scripts/bundle.py runs/demo.html --trial runs/demo

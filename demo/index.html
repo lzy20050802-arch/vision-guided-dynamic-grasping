@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BeltPick · 七轴机械臂动态分拣回放</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path
+            d="M2 23h28M4 28h24M8 17V9l9-5 8 5v7M4 13l4 5 4-5M21 13l4 5 4-5"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+          /></svg
+        >BeltPick
+      </div>
+      <div class="headline">七轴机械臂动态分拣 <span class="soft"> / 仿真回放</span></div>
+      <div class="meta">MUJOCO &nbsp;·&nbsp; PANDA &nbsp;·&nbsp; 530 次实验</div>
+    </header>
+    <main>
+      <div class="ribbon">
+        <div>
+          <span class="hint">工况速览</span>
+          <button data-preset="hard">高速 + 高延迟</button>
+          <button data-preset="brake">急停抓空</button>
+          <button data-preset="lost">遮挡撤回</button>
+        </div>
+        <div class="small">拖动旋转视角，滚轮缩放。黄圈表示夹爪目标在抓取平面上的投影。</div>
+      </div>
+      <div class="layout">
+        <div class="left">
+          <section class="viewer">
+            <div id="stage">
+              <canvas id="gl" aria-label="依据仿真记录重建的三维机械臂动作"></canvas>
+              <canvas id="flat" hidden aria-label="车间俯视轨迹"></canvas>
+              <div class="top">
+                <div class="badge" id="phase"></div>
+                <div class="views">
+                  <button data-view="wide" class="active">全景</button
+                  ><button data-view="close">夹爪</button><button data-view="top">俯视</button>
+                </div>
+              </div>
+              <div id="watermark">MUJOCO REPLAY</div>
+              <div id="readout"></div>
+            </div>
+            <div class="controls">
+              <button id="play">播放</button
+              ><button id="home" title="回到起点" aria-label="回到起点">↺</button
+              ><input type="range" id="seek" min="0" step="0.01" aria-label="回放时间" /><output
+                id="clock"
+              ></output>
+              <select id="rate" aria-label="播放速度">
+                <option value=".25">0.25×</option>
+                <option value=".5">0.5×</option>
+                <option selected value="1">1×</option>
+                <option value="2">2×</option>
+              </select>
+            </div>
+            <div class="chapters">
+              <span class="hint">跳转</span><button data-time="0.5">锁定目标</button
+              ><button data-time="1.2">下降</button><button data-time="1.75">夹爪闭合</button
+              ><button data-time="2.65">抬升验证</button><button data-time="5.12">释放</button>
+            </div>
+          </section>
+          <section class="signals">
+            <div class="row">
+              <h2>沿输送方向的位置</h2>
+              <span class="unit">前 2 秒 · mm</span>
+            </div>
+            <div class="legend">
+              <span style="--c: #008374">物体真值</span><span style="--c: #315bb4">夹爪中心</span
+              ><span style="--c: #c07827">延迟观测</span><span style="--c: #a44494">滤波外推</span>
+            </div>
+            <canvas id="plot" aria-label="沿传送方向的物体、夹爪、观测及滤波外推曲线"></canvas>
+            <p class="small">
+              真值只用于评估。延迟观测和滤波外推为诊断曲线，单次定位策略只使用锁定时的观测。夹爪接触后，匀速假设可能失效。
+            </p>
+          </section>
+        </div>
+        <div class="right">
+          <section>
+            <div class="row">
+              <h2>实验选择</h2>
+              <span id="trial" class="number"></span>
+            </div>
+            <label class="full"
+              >场景<select id="scene">
+                <option value="nominal">匀速输送 · 五种策略</option>
+                <option value="rest">静态抓取</option>
+                <option value="late_acceleration">临近抓取突然加速</option>
+                <option value="late_braking">临近抓取急停</option>
+                <option value="short_occlusion">短时遮挡 · 220 ms</option>
+                <option value="long_occlusion">长时遮挡 · 720 ms</option>
+                <option value="noise_0mm">无附加定位噪声</option>
+                <option value="noise_3mm">定位噪声 · 3 mm</option>
+                <option value="noise_7mm">定位噪声 · 7 mm</option>
+              </select></label
+            >
+            <div class="filters">
+              <label>初始速度<select id="speed"></select></label
+              ><label>视觉延迟<select id="delay"></select></label
+              ><label>样本<select id="seed"></select></label>
+            </div>
+            <div class="row methods">
+              <h2>同场景策略对照</h2>
+              <span class="unit">选择一行回放</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>控制策略</th>
+                  <th>对准误差</th>
+                  <th>最终结果</th>
+                </tr>
+              </thead>
+              <tbody id="choices"></tbody>
+            </table>
+            <div class="info" id="info"></div>
+            <p class="small muted">
+              对准误差取夹爪开始闭合时的水平距离。提前撤回时没有闭合记录。两项消融分别移除时间外推和速度前馈。
+            </p>
+          </section>
+          <section>
+            <div class="row">
+              <h2>主实验通过次数</h2>
+              <span class="unit">每种策略 90 次</span>
+            </div>
+            <div id="ranking"></div>
+            <p class="small muted">
+              3 档速度 × 3 档延迟 × 10 个配对起点。静态、消融和压力测试分别统计。
+            </p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span>BeltPick 1.0 · 物理 500 Hz / 控制 100 Hz / 相机 30 Hz</span
+        ><span>页面按 20 Hz 抽帧并插值，指标按原始控制记录计算。</span>
+      </footer>
+    </main>
+    <script src="vendor/three.min.js"></script>
+    <script src="data/cell.js"></script>
+    <script src="data/trials.js"></script>
+    <script src="scene.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,900 @@
+{
+  "runtime": {
+    "python": "3.13.14",
+    "mujoco": "3.17.0",
+    "opencv": "4.14.0",
+    "numpy": "2.5.5"
+  },
+  "cases": [
+    {
+      "run": "run000",
+      "condition": "noise_0mm",
+      "seed": 3000,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run001",
+      "condition": "noise_3mm",
+      "seed": 3000,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run002",
+      "condition": "noise_7mm",
+      "seed": 3000,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run003",
+      "condition": "short_occlusion",
+      "seed": 3000,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run004",
+      "condition": "long_occlusion",
+      "seed": 3000,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run005",
+      "condition": "late_acceleration",
+      "seed": 3000,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run006",
+      "condition": "late_braking",
+      "seed": 3000,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run007",
+      "condition": "noise_0mm",
+      "seed": 3001,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run008",
+      "condition": "noise_3mm",
+      "seed": 3001,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run009",
+      "condition": "noise_7mm",
+      "seed": 3001,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run010",
+      "condition": "short_occlusion",
+      "seed": 3001,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run011",
+      "condition": "long_occlusion",
+      "seed": 3001,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run012",
+      "condition": "late_acceleration",
+      "seed": 3001,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run013",
+      "condition": "late_braking",
+      "seed": 3001,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run014",
+      "condition": "noise_0mm",
+      "seed": 3002,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run015",
+      "condition": "noise_3mm",
+      "seed": 3002,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run016",
+      "condition": "noise_7mm",
+      "seed": 3002,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run017",
+      "condition": "short_occlusion",
+      "seed": 3002,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run018",
+      "condition": "long_occlusion",
+      "seed": 3002,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run019",
+      "condition": "late_acceleration",
+      "seed": 3002,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run020",
+      "condition": "late_braking",
+      "seed": 3002,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run021",
+      "condition": "noise_0mm",
+      "seed": 3003,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run022",
+      "condition": "noise_3mm",
+      "seed": 3003,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run023",
+      "condition": "noise_7mm",
+      "seed": 3003,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run024",
+      "condition": "short_occlusion",
+      "seed": 3003,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run025",
+      "condition": "long_occlusion",
+      "seed": 3003,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run026",
+      "condition": "late_acceleration",
+      "seed": 3003,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run027",
+      "condition": "late_braking",
+      "seed": 3003,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run028",
+      "condition": "noise_0mm",
+      "seed": 3004,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run029",
+      "condition": "noise_3mm",
+      "seed": 3004,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run030",
+      "condition": "noise_7mm",
+      "seed": 3004,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run031",
+      "condition": "short_occlusion",
+      "seed": 3004,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run032",
+      "condition": "long_occlusion",
+      "seed": 3004,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run033",
+      "condition": "late_acceleration",
+      "seed": 3004,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run034",
+      "condition": "late_braking",
+      "seed": 3004,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run035",
+      "condition": "noise_0mm",
+      "seed": 3005,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run036",
+      "condition": "noise_3mm",
+      "seed": 3005,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run037",
+      "condition": "noise_7mm",
+      "seed": 3005,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run038",
+      "condition": "short_occlusion",
+      "seed": 3005,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run039",
+      "condition": "long_occlusion",
+      "seed": 3005,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run040",
+      "condition": "late_acceleration",
+      "seed": 3005,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run041",
+      "condition": "late_braking",
+      "seed": 3005,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run042",
+      "condition": "noise_0mm",
+      "seed": 3006,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run043",
+      "condition": "noise_3mm",
+      "seed": 3006,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run044",
+      "condition": "noise_7mm",
+      "seed": 3006,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run045",
+      "condition": "short_occlusion",
+      "seed": 3006,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run046",
+      "condition": "long_occlusion",
+      "seed": 3006,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run047",
+      "condition": "late_acceleration",
+      "seed": 3006,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run048",
+      "condition": "late_braking",
+      "seed": 3006,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run049",
+      "condition": "noise_0mm",
+      "seed": 3007,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run050",
+      "condition": "noise_3mm",
+      "seed": 3007,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run051",
+      "condition": "noise_7mm",
+      "seed": 3007,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run052",
+      "condition": "short_occlusion",
+      "seed": 3007,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run053",
+      "condition": "long_occlusion",
+      "seed": 3007,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run054",
+      "condition": "late_acceleration",
+      "seed": 3007,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run055",
+      "condition": "late_braking",
+      "seed": 3007,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run056",
+      "condition": "noise_0mm",
+      "seed": 3008,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run057",
+      "condition": "noise_3mm",
+      "seed": 3008,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run058",
+      "condition": "noise_7mm",
+      "seed": 3008,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run059",
+      "condition": "short_occlusion",
+      "seed": 3008,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run060",
+      "condition": "long_occlusion",
+      "seed": 3008,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run061",
+      "condition": "late_acceleration",
+      "seed": 3008,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run062",
+      "condition": "late_braking",
+      "seed": 3008,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    },
+    {
+      "run": "run063",
+      "condition": "noise_0mm",
+      "seed": 3009,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 0.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run064",
+      "condition": "noise_3mm",
+      "seed": 3009,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 3.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run065",
+      "condition": "noise_7mm",
+      "seed": 3009,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 7.0,
+      "blackout": null,
+      "speed_step": null
+    },
+    {
+      "run": "run066",
+      "condition": "short_occlusion",
+      "seed": 3009,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.06
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run067",
+      "condition": "long_occlusion",
+      "seed": 3009,
+      "speed": 0.1,
+      "delay_ms": 100,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": [
+        0.84,
+        1.56
+      ],
+      "speed_step": null
+    },
+    {
+      "run": "run068",
+      "condition": "late_acceleration",
+      "seed": 3009,
+      "speed": 0.03,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.12
+      ]
+    },
+    {
+      "run": "run069",
+      "condition": "late_braking",
+      "seed": 3009,
+      "speed": 0.1,
+      "delay_ms": 200,
+      "method": "predict",
+      "noise_mm": 1.0,
+      "blackout": null,
+      "speed_step": [
+        1.43,
+        0.0
+      ]
+    }
+  ]
+}
